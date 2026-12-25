@@ -7,6 +7,7 @@ Scripts behind the case studies on [saifullah391.github.io](https://saifullah391
 | `bali/` | Land cover by regency, Bali (2024) | `bali_zonal.py` (ArcGIS Pro / arcpy workflow), `web_figures.py` (figures) |
 | `islamabad/` | GeoAI: Random Forest land-cover classification, Islamabad | `download.py`, `rf_classify.py`, `metrics.json` |
 | `karachi/` | Karachi coast: waterline and mangrove change, 2016–2024 | `download.py`, `coastline_mangroves.py`, `metrics.json` |
+| `dashboards/` | Interactive dashboards: smog, rooftop solar, earthquakes | `fetch_data.py` (needs only `requests`) |
 | `common/` | Shared Planetary Computer helpers | `stac.py` |
 
 ## Environment
