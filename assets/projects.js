@@ -35,10 +35,10 @@
     const a = document.createElement('article');
     a.className = 'project-card reveal in';
     a.dataset.slug = p.slug;
-    a.dataset.category = p.category || 'gis';
-    const thumb = p.thumbnail ? `<img src="${esc(url(p.thumbnail))}" width="800" height="450" alt="" loading="lazy">` : '<span class="thumb-placeholder" aria-hidden="true">SU</span>';
+    a.dataset.category = (p.category || 'gis') + (p.monitor ? ' monitor' : '');
+    const thumb = p.thumbnail ? `<img src="${esc(url(p.thumbnail))}" width="800" height="450" alt="${esc(p.thumbnail_alt || '')}" loading="lazy">` : '<span class="thumb-placeholder" aria-hidden="true">SU</span>';
     const year = p.date ? String(p.date).slice(0, 4) : '';
-    a.innerHTML = `<div class="project-art">${thumb}<span class="art-label">${esc(LABEL[p.category] || 'Project')}${year ? ' · ' + esc(year) : ''}</span></div><div class="project-body"><p class="card-kicker">${esc(p.kicker)}</p><h3><a href="${esc(link(p))}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p><div class="tag-list">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div><span class="project-link">View case study ${arrow}</span></div>`;
+    a.innerHTML = `<div class="project-art">${thumb}<span class="art-label">${esc(LABEL[p.category] || 'Project')}${year ? ' · ' + esc(year) : ''}</span></div><div class="project-body"><p class="card-kicker">${esc(p.kicker)}</p><h3><a href="${esc(link(p))}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p>${p.result ? `<div class="metric-row"><div class="metric"><b>${esc(p.result)}</b><span>${esc(p.result_label)}</span></div></div>` : ''}<div class="tag-list">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div><div class="card-actions"><a class="btn btn-primary btn-sm" href="${esc(link(p))}">View Project</a>${url(p.code_url) ? `<a class="btn btn-ghost btn-sm" href="${esc(url(p.code_url))}">GitHub Code</a>` : ''}</div></div>`;
     return a;
   };
   const load = () => fetch(root + 'data/projects.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => d.projects || []);
@@ -47,7 +47,7 @@
   if (grid) {
     load().then((list) => {
       const have = new Set([...grid.querySelectorAll('[data-slug]')].map((e) => e.dataset.slug));
-      const first = grid.querySelector('.project-card:not(.featured)');
+      const first = grid.querySelector('.code-card');
       list.filter((p) => p.slug && !have.has(p.slug)).forEach((p) => first ? grid.insertBefore(card(p), first) : grid.appendChild(card(p)));
       if (window.SU) window.SU.refreshProjects();
     }).catch(() => {});
@@ -60,7 +60,7 @@
       const p = list.find((x) => x.slug === slug);
       if (!p) { detail.innerHTML = `<section class="center-page"><div><p class="eyebrow">Project</p><h1>Not <span class="grad-text">found.</span></h1><p>This project doesn’t exist or has been renamed.</p><div class="hero-cta"><a class="btn btn-primary" href="${root}index.html#work">Back to projects ${arrow}</a></div></div></section>`; return; }
       if (p.page) { location.replace(url(p.page)); return; }
-      document.title = `${p.title} | Saif Ullah`;
+      document.title = `${p.title} | Saif Ullah Bhutta`;
       const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', p.summary || '');
       const cover = p.cover || p.thumbnail;
       const figs = (p.images || []).map((i) => `<figure class="inline-figure"><img src="${esc(url(i.image))}" alt="${esc(i.alt)}" loading="lazy">${i.caption ? `<figcaption>${esc(i.caption)}</figcaption>` : ''}</figure>`).join('');

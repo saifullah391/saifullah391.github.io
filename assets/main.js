@@ -369,6 +369,7 @@
       const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, subdomains: 'abc', attribution: OSM_ATTR + ', <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' });
       const sat = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg', { maxZoom: 15, attribution: '<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020)' });
       L.control.layers({ 'Map': osm, 'Topographic': topo, 'Satellite (Sentinel-2)': sat }, null, { position: 'topright' }).addTo(map);
+      L.control.scale({ imperial: false }).addTo(map);
       const setDark = (t) => mapEl.classList.toggle('map-dark', t !== 'light');
       setDark(root.dataset.theme);
       document.addEventListener('themechange', (e) => setDark(e.detail));

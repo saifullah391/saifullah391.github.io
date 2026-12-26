@@ -64,5 +64,9 @@ collections:
                 fields:
                   - { name: label, label: Label, widget: string }
                   - { name: url, label: URL, widget: string }
+              - { name: code_url, label: "GitHub code link", widget: string, required: false }
+              - { name: result, label: "Verified headline result (optional)", widget: string, required: false }
+              - { name: result_label, label: "What that result is", widget: string, required: false }
+              - { name: monitor, label: "Show under Monitoring filter", widget: boolean, default: false, required: false }
               - { name: page, label: "Hand-built page (leave empty for new projects)", widget: hidden, required: false }
               - { name: featured, label: Featured, widget: hidden, required: false }

@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
-<title>Karachi Coast: Waterline and Mangrove Change 2016–2024 | Saif Ullah</title>
+<title>Karachi Coast: Waterline and Mangrove Change 2016–2024 | Saif Ullah Bhutta</title>
 <meta name="description" content="Case study: Sentinel-2 MNDWI waterline mapping and NDVI mangrove canopy change along the Karachi coast, Korangi and Phitti creeks, 2016–2024.">
 <link rel="canonical" href="https://saifullah391.github.io/projects/karachi-coast-mangroves.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Saif Ullah">
-<meta property="og:title" content="Karachi Coast: Waterline and Mangrove Change 2016–2024 | Saif Ullah">
+<meta property="og:site_name" content="Saif Ullah Bhutta">
+<meta property="og:title" content="Karachi Coast: Waterline and Mangrove Change 2016–2024 | Saif Ullah Bhutta">
 <meta property="og:description" content="Case study: Sentinel-2 MNDWI waterline mapping and NDVI mangrove canopy change along the Karachi coast, Korangi and Phitti creeks, 2016–2024.">
 <meta property="og:url" content="https://saifullah391.github.io/projects/karachi-coast-mangroves.html">
 <meta property="og:image" content="https://saifullah391.github.io/assets/og-image.png">
@@ -20,15 +20,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var t;try{t=localStorage.getItem('su-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/style.css?v=6">
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="bg-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
 <header class="site-header">
   <div class="nav-shell">
-    <a class="brand" href="../index.html" aria-label="Saif Ullah home"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah<small>Remote Sensing · GIS</small></span></a>
-    <nav class="nav-links" id="site-nav" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#compare">Compare</a><a href="../index.html#map">Map</a><a href="../index.html#experience">Experience</a><a href="../cv.html">CV</a><a href="../index.html#contact">Contact</a></nav>
+    <a class="brand" href="../index.html" aria-label="Saif Ullah Bhutta home"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah Bhutta<small>Remote Sensing · GIS</small></span></a>
+    <nav class="nav-links" id="site-nav" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#compare">Compare</a><a href="../index.html#live">Live</a><a href="../index.html#map">Map</a><a href="../index.html#experience">Experience</a><a href="../cv.html">CV</a><a href="../index.html#contact">Contact</a></nav>
     <div class="nav-actions">
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-primary btn-sm nav-cta" href="../index.html#contact">Get in touch</a>
@@ -59,15 +59,15 @@
       <h2>Limitations and next steps</h2>
       <p>Two single dates cannot separate tides from real shoreline movement. A tide-aware composite (many scenes binned by tide height) would fix this. The NDVI threshold also includes some non-mangrove vegetation near the shore. Next steps: tide-normalised waterlines and a mangrove classifier validated against field or high-resolution data.</p>
     </div>
-    <aside class="detail-side"><h3>Project details</h3><p><strong>Study area</strong>Karachi coast: Clifton, DHA, Korangi and Phitti creeks</p><p><strong>Dates</strong>13 Dec 2016 and 27 Oct 2024</p><p><strong>Data</strong>Sentinel-2 L2A, relative orbit 134 (Planetary Computer)</p><p><strong>Methods</strong>MNDWI + Otsu threshold, morphological cleaning, NDVI canopy mapping, change detection</p><p><strong>Tools</strong>Python: rasterio, NumPy, SciPy, matplotlib</p><p><strong>Source code</strong><a href="../code/common/stac.py">stac.py</a> · <a href="../code/karachi/download.py">download.py</a> · <a href="../code/karachi/coastline_mangroves.py">coastline_mangroves.py</a> · <a href="../code/karachi/metrics.json">metrics.json</a></p><a class="btn btn-primary btn-sm" href="../index.html#contact">Ask about this project</a></aside>
+    <aside class="detail-side"><h3>Project details</h3><p><strong>Study area</strong>Karachi coast: Clifton, DHA, Korangi and Phitti creeks</p><p><strong>Dates</strong>13 Dec 2016 and 27 Oct 2024</p><p><strong>Data</strong>Sentinel-2 L2A, relative orbit 134 (Planetary Computer)</p><p><strong>Methods</strong>MNDWI + Otsu threshold, morphological cleaning, NDVI canopy mapping, change detection</p><p><strong>Tools</strong>Python: rasterio, NumPy, SciPy, matplotlib</p><p><strong>Source code</strong><a href="../code/common/stac.py">stac.py</a> · <a href="../code/karachi/download.py">download.py</a> · <a href="../code/karachi/coastline_mangroves.py">coastline_mangroves.py</a> · <a href="../code/karachi/metrics.json">metrics.json</a></p><a class="btn btn-primary btn-sm" href="../index.html#contact">Ask about this project</a><a class="btn btn-ghost btn-sm" href="https://github.com/saifullah391/saifullah391.github.io/tree/main/code/karachi">GitHub Code</a></aside>
   </section>
 <a class="next-proj" href="bali-land-cover.html"><div><small>Next case study</small><b>Land cover by regency: Bali, Indonesia</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </main>
 <footer class="site-footer">
   <div class="wrap foot">
-    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah</span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah Bhutta</span></a>
     <nav aria-label="Footer"><a href="../index.html#work">Work</a><a href="../cv.html">CV</a><a href="../code/README.md">Code</a><a href="https://github.com/saifullah391">GitHub</a><a href="https://www.linkedin.com/in/saifullahbhutta/">LinkedIn</a><a href="../index.html#contact">Contact</a></nav>
-    <span>© <span class="year-now">2026</span> Saif Ullah · Remote Sensing &amp; GIS</span>
+    <span>© <span class="year-now">2026</span> Saif Ullah Bhutta · Remote Sensing &amp; GIS</span>
   </div>
 </footer>
 <button class="icon-btn to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>

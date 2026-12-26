@@ -3,13 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
-<title>Earthquakes around Pakistan, 2000–2025 | Saif Ullah</title>
-<meta name="description" content="2,452 earthquakes of magnitude 4.5 and above in and around Pakistan, filterable by year and size, with depth and magnitude charts.">
+<title>Pakistan and Global Earthquake Monitor | Saif Ullah Bhutta</title>
+<meta name="description" content="Recent earthquakes in Pakistan and neighbouring regions, with a global view, filters, an event map and links to USGS reports.">
 <link rel="canonical" href="https://saifullah391.github.io/projects/pakistan-earthquakes.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Saif Ullah">
-<meta property="og:title" content="Earthquakes around Pakistan, 2000–2025 | Saif Ullah">
-<meta property="og:description" content="2,452 earthquakes of magnitude 4.5 and above in and around Pakistan, filterable by year and size, with depth and magnitude charts.">
+<meta property="og:site_name" content="Saif Ullah Bhutta">
+<meta property="og:title" content="Pakistan and Global Earthquake Monitor | Saif Ullah Bhutta">
+<meta property="og:description" content="Recent earthquakes in Pakistan and neighbouring regions, with a global view, filters, an event map and links to USGS reports.">
 <meta property="og:url" content="https://saifullah391.github.io/projects/pakistan-earthquakes.html">
 <meta property="og:image" content="https://saifullah391.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,17 +20,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var t;try{t=localStorage.getItem('su-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/style.css?v=6">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../assets/dash.css?v=1">
-</head><body data-dash="quakes">
+<link rel="stylesheet" href="../assets/dash.css?v=4">
+</head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="bg-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
 <header class="site-header">
   <div class="nav-shell">
-    <a class="brand" href="../index.html" aria-label="Saif Ullah home"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah<small>Remote Sensing · GIS</small></span></a>
-    <nav class="nav-links" id="site-nav" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#compare">Compare</a><a href="../index.html#map">Map</a><a href="../index.html#experience">Experience</a><a href="../cv.html">CV</a><a href="../index.html#contact">Contact</a></nav>
+    <a class="brand" href="../index.html" aria-label="Saif Ullah Bhutta home"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah Bhutta<small>Remote Sensing · GIS</small></span></a>
+    <nav class="nav-links" id="site-nav" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#compare">Compare</a><a href="../index.html#live">Live</a><a href="../index.html#map">Map</a><a href="../index.html#experience">Experience</a><a href="../cv.html">CV</a><a href="../index.html#contact">Contact</a></nav>
     <div class="nav-actions">
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn-primary btn-sm nav-cta" href="../index.html#contact">Get in touch</a>
@@ -39,19 +39,22 @@
   </div>
 </header>
 <main class="page-wrap" id="main">
-<section class="detail-hero"><a class="back-link" href="../index.html#work">← All projects</a><p class="eyebrow">SEISMICITY · HAZARD · OPEN DATA</p><h1>Shaking ground:<br><span class="accent">earthquakes since 2000.</span></h1><p class="lead">2,452 earthquakes of magnitude 4.5 and above in and around Pakistan, filterable by year and size, with depth and magnitude charts.</p></section>
-<div class="dash"><div class="dash-controls"><label>Minimum magnitude <b id="magv"></b><input id="mag" type="range" min="4.5" max="7" step="0.1" value="4.5"></label><label>From year<select id="from"></select></label></div><div class="dash-stats" id="stats" aria-live="polite"></div><div class="dash-grid"><div class="dash-card wide"><h2>Epicentres</h2><div class="dash-map" id="map"></div><div class="dash-legend"><span><i style="background:#ef4444"></i>shallow, under 70 km</span><span><i style="background:#f59e0b"></i>70–300 km</span><span><i style="background:#3b82f6"></i>over 300 km</span></div></div><div class="dash-card wide"><h2>Per year</h2><div class="dash-chart"><canvas id="series" role="img" aria-label="Bar chart of earthquakes per year"></canvas></div></div><div class="dash-card"><h2>Magnitude</h2><div class="dash-chart"><canvas id="mags" role="img" aria-label="Bar chart of earthquakes by magnitude"></canvas></div></div><div class="dash-card"><h2>Depth</h2><div class="dash-chart"><canvas id="depths" role="img" aria-label="Doughnut chart of earthquake depth"></canvas></div></div></div><div class="dash-notes"><h2>About this dashboard</h2><p>The search box is 23–38°N, 60–78°E, so it includes parts of Afghanistan, Iran, India, China and Tajikistan as well as Pakistan.</p><p><strong>Read with care.</strong> This is a record of past events, not a hazard forecast. Yearly counts jump after large mainshocks because of aftershocks.</p><p><strong>Data:</strong> <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS earthquake catalogue</a>. Downloaded 2026-12-26.</p><p><strong>Source code:</strong> <a href="../code/dashboards/fetch_data.py">fetch_data.py</a> · <a href="../assets/dash.js">dash.js</a></p></div></div>
-<a class="next-proj" href="pakistan-air-quality.html"><div><small>Next dashboard</small><b>Pakistan smog tracker: PM2.5 in 19 cities</b></div></a>
+<section class="detail-hero"><a class="back-link" href="../index.html#work">← All projects</a><p class="eyebrow">EVENT MONITORING · SEISMICITY</p><h1>Pakistan and global<br><span class="accent">earthquake monitor.</span></h1><p class="lead">Recent earthquakes in Pakistan and neighbouring regions, with a global view, filters, an event map and links to USGS reports.</p></section>
+<div class="dash"><p class="notice">This page reports past events. It does not predict earthquakes and is not an emergency warning service. In Pakistan, follow the Pakistan Meteorological Department and disaster management authorities.</p><p class="status" id="status" role="status">Loading events…</p><div class="dash-controls"><label>Region<select id="region"><option value="pk">Pakistan and neighbours</option><option value="global">Global</option></select></label><label><span>Minimum magnitude <b id="magv">4.0</b></span><input id="mag" type="range" min="2.5" max="7" step="0.5" value="4"></label><label>From (UTC)<input id="from" type="date" min="1970-01-01"></label><label>To (UTC)<input id="to" type="date" min="1970-01-01"></label><button class="btn btn-ghost btn-sm" type="button" id="refresh">Refresh</button></div><div class="dash-stats three" id="stats" aria-live="polite"></div><div class="dash-grid"><div class="dash-card wide"><h2>Event map</h2><div class="dash-map" id="map" role="region" aria-label="Map of earthquakes. The same events are in the table."></div><div class="dash-legend"><span><i style="background:#ef4444"></i>shallow, under 70 km</span><span><i style="background:#f59e0b"></i>70–300 km</span><span><i style="background:#3b82f6"></i>over 300 km</span></div><p class="m-note">Circle size increases with magnitude.</p></div><div class="dash-card wide"><h2>Events, newest first (up to 100)</h2><div class="table-wrap tall" tabindex="0"><table class="data"><thead><tr><th>Time</th><th>Mag</th><th>Depth km</th><th>Location</th><th>USGS</th></tr></thead><tbody id="list-body"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div><div class="dash-card wide"><h2>Long-term record: events per year</h2><div class="dash-chart"><canvas id="per-year" role="img" aria-label="Bar chart of earthquakes per year since 2000"></canvas></div><p id="hist-note" class="m-note">Saved snapshot, magnitude 4.5+, box 23–38°N, 60–78°E.</p></div><div class="dash-card wide"><h2>Long-term record: magnitudes</h2><div class="dash-chart"><canvas id="mags" role="img" aria-label="Bar chart of earthquakes by magnitude"></canvas></div></div></div><div class="dash-notes"><h2>About the data</h2><p>"Pakistan and neighbours" means the box 20–40°N, 58–82°E. Small events are under-reported in global catalogues, and recent magnitudes can be revised.</p><p><strong>Source:</strong> <a href="https://earthquake.usgs.gov/fdsnws/event/1/">U.S. Geological Survey earthquake catalogue</a>.</p><p><strong>Code:</strong> <a href="https://github.com/saifullah391/saifullah391.github.io/blob/main/assets/geo.js">geo.js</a> · <a href="https://github.com/saifullah391/saifullah391.github.io/blob/main/assets/quakes.js">quakes.js</a> · <a href="https://github.com/saifullah391/saifullah391.github.io/blob/main/code/dashboards/fetch_data.py">fetch_data.py</a></p></div></div>
+<a class="next-proj" href="pakistan-solar-potential.html"><div><small>Next dashboard</small><b>Rooftop solar potential across Pakistan</b></div></a>
 </main>
 <footer class="site-footer">
   <div class="wrap foot">
-    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah</span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SU</span><span>Saif Ullah Bhutta</span></a>
     <nav aria-label="Footer"><a href="../index.html#work">Work</a><a href="../cv.html">CV</a><a href="../code/README.md">Code</a><a href="https://github.com/saifullah391">GitHub</a><a href="https://www.linkedin.com/in/saifullahbhutta/">LinkedIn</a><a href="../index.html#contact">Contact</a></nav>
-    <span>© <span class="year-now">2026</span> Saif Ullah · Remote Sensing &amp; GIS</span>
+    <span>© <span class="year-now">2026</span> Saif Ullah Bhutta · Remote Sensing &amp; GIS</span>
   </div>
 </footer>
 <button class="icon-btn to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="../assets/main.js?v=4"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="../assets/dash.js?v=2"></script></body></html>
+<script src="../assets/geo.js?v=1"></script>
+<script src="../assets/charts-theme.js?v=1"></script>
+<script src="../assets/quakes.js?v=1"></script>
+</body></html>
