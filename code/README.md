@@ -8,6 +8,7 @@ Scripts behind the case studies on [saifullah391.github.io](https://saifullah391
 | `islamabad/` | GeoAI: Random Forest land-cover classification, Islamabad | `download.py`, `rf_classify.py`, `metrics.json` |
 | `karachi/` | Karachi coast: waterline and mangrove change, 2016–2024 | `download.py`, `coastline_mangroves.py`, `metrics.json` |
 | `dashboards/` | Dashboards: historical air quality, rooftop solar, earthquake record (live parts are in `assets/`) | `fetch_data.py` (needs only `requests`) |
+| `flood/` | Indus floods 2000–2026: mapping, impact and likelihood | `modis.py`, `radar.py`, `extra.py`, `analyse.py` |
 | `common/` | Shared Planetary Computer helpers | `stac.py` |
 
 ## Environment

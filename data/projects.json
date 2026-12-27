@@ -58,6 +58,27 @@
       "code_url": "https://github.com/saifullah391/saifullah391.github.io/tree/main/code/bali"
     },
     {
+      "slug": "pakistan-flood-mapping",
+      "title": "Indus floods 2000–2026: mapping, impact and likelihood",
+      "kicker": "REMOTE SENSING · FLOOD MAPPING · ANIMATION",
+      "category": "remote",
+      "date": "2026-12-26",
+      "summary": "A one-minute video and an animated satellite record of monsoon floods in Sindh and southern Punjab, the people and cropland in their path, and how often large seasons return.",
+      "thumbnail": "assets/img/thumb-flood.jpg",
+      "thumbnail_alt": "Dark map of the lower Indus with the land reached by new water in the 2022 flood in teal and blue, and the year 2022 in amber.",
+      "tags": [
+        "MODIS",
+        "SENTINEL-1",
+        "GLOFAS",
+        "EXPOSURE"
+      ],
+      "page": "projects/pakistan-flood-mapping.html",
+      "featured": false,
+      "result": "45,459",
+      "result_label": "km² of new water, 2022",
+      "code_url": "https://github.com/saifullah391/saifullah391.github.io/tree/main/code/flood"
+    },
+    {
       "slug": "pakistan-air-quality",
       "title": "Pakistan air quality monitor",
       "kicker": "ENVIRONMENT · AIR QUALITY · LIVE MODEL DATA",
